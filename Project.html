@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>KL University Notice Board</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: lightblue;
+            margin: 20px;
+        }
+        header, footer {
+            background: darkblue;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+        .container {
+            display: flex;
+            gap: 15px;
+        }
+        .box {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border: 1px solid blue;
+            border-radius: 8px;
+            flex: 1;
+        }
+        button {
+            background: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+        }
+        @media (max-width: 600px) {
+            .container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>KL University</h1>
+        <h3>College News and Notice Board</h3>
+    </header>
+    <main>
+        <section class="container">
+            <div class="box">
+                <h2>College News</h2>
+                <p>NOVUS Event and Technical Activities.</p>
+            </div>
+            <div class="box">
+                <h2>Notices</h2>
+                <p>Mid Exams: 17 December to 21 December.</p>
+                <p>Prepare your practical lab records.</p>
+            </div>
+        </section>
+        <section class="box">
+            <h2>Add New Notice</h2>
+            <form id="noticeForm">
+                <label for="notice">Enter Notice:</label>
+                <input type="text" id="notice" required>
+                <button type="submit">Add</button>
+            </form>
+            <p id="result"></p>
+            <div id="noticeList"></div>
+        </section>
+        <section class="box">
+            <h2>Search Notice</h2>
+            <input type="text" id="search" placeholder="Search here">
+            <div id="searchResult"></div>
+        </section>
+    </main>
+    <footer>
+        <p>KL University | College Updates</p>
+    </footer>
+    <script>
+        const form = document.getElementById("noticeForm");
+        const list = document.getElementById("noticeList");
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            let value = document.getElementById("notice").value.trim();
+            if (value === "") {
+                return;
+            }
+            let p = document.createElement("p");
+            p.textContent = value;
+            list.appendChild(p);
+            document.getElementById("result").textContent =
+                "Notice added successfully!";
+            form.reset();
+        });
+        document.getElementById("search").addEventListener("input", function() {
+            let word = this.value.toLowerCase();
+            let notices = list.querySelectorAll("p");
+            notices.forEach(function(p) {
+                p.style.display =
+                    p.textContent.toLowerCase().includes(word)
+                    ? "block" : "none";
+            });
+        });
+    </script>
+</body>
+</html>
